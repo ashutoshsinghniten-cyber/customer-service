@@ -72,11 +72,11 @@ public class Customer {
     }
 
     public String getEmail() {
-        return email;
+        return email_Adress;
     }
 
     public void setEmail(String email) {
-        this.email = email;
+        this.email_Adress = email_Adress;
     }
 
     public String getPhone() {
