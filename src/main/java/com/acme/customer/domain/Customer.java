@@ -22,8 +22,8 @@ public class Customer {
     @Column(name = "full_name", nullable = false, length = 150)
     private String fullName;
 
-    @Column(name = "email", nullable = false, length = 180, unique = true)
-    private String email;
+    @Column(name = "email_Adress", nullable = false, length = 180, unique = true)
+    private String email_Adress;
 
     @Column(name = "phone", length = 40)
     private String phone;
