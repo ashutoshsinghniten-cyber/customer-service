@@ -2,7 +2,7 @@ package com.acme.customer.dto;
 
 public record ContactResponse(
         Long id,
-        String fullName,
+        String full_Name,
         String email,
         String phone
 ) {
