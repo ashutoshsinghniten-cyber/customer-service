@@ -76,7 +76,7 @@ public class Customer {
     }
 
     public void setEmail(String email) {
-        this.email_Adress = email_Adress;
+        this.email_Adress = email;
     }
 
     public String getPhone() {
