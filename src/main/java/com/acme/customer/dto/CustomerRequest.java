@@ -10,5 +10,6 @@ public record CustomerRequest(
         @Size(max = 40) String phone,
         @Size(max = 255) String address,
         String status
+        int age,
 ) {
 }
