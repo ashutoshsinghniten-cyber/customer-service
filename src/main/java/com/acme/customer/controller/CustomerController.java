@@ -35,7 +35,7 @@ public class CustomerController {
 
     @GetMapping("/{id}")
     public CustomerResponse getById(@PathVariable Long id) {
-        log.info("GET /api/v1/customers/{}", id);
+        log.info("GET /api/v2/customers/{}", id);
         return service.getById(id);
     }
 
