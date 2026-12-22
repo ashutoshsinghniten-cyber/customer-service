@@ -3,6 +3,7 @@ package com.acme.customer.controller;
 import com.acme.customer.dto.ContactResponse;
 import com.acme.customer.dto.CustomerRequest;
 import com.acme.customer.dto.CustomerResponse;
+import com.acme.customer.dto.LoginRequest;
 import com.acme.customer.service.CustomerService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
@@ -62,6 +63,12 @@ public class CustomerController {
     public CustomerResponse create(@Valid @RequestBody CustomerRequest request) {
         log.info("POST /api/v1/customers");
         return service.create(request);
+    }
+
+    @PostMapping("/login")
+    public CustomerResponse login(@Valid @RequestBody LoginRequest request) {
+        log.info("POST /api/v1/customers/login");
+        return service.login(request);
     }
 
     @PutMapping("/{id}")

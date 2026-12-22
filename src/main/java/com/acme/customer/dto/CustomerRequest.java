@@ -9,6 +9,7 @@ public record CustomerRequest(
         @NotBlank @Email @Size(max = 180) String email,
         @Size(max = 40) String phone,
         @Size(max = 255) String address,
-        String status
+        String status,
+        @NotBlank @Size(min = 6, max = 100) String password
 ) {
 }

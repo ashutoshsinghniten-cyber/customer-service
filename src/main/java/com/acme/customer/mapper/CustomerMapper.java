@@ -4,6 +4,7 @@ import com.acme.customer.domain.Customer;
 import com.acme.customer.dto.ContactResponse;
 import com.acme.customer.dto.CustomerRequest;
 import com.acme.customer.dto.CustomerResponse;
+import com.acme.customer.util.PasswordHasher;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -15,6 +16,7 @@ public class CustomerMapper {
         customer.setEmail(request.email());
         customer.setPhone(request.phone());
         customer.setAddress(request.address());
+        customer.setPasswordHash(PasswordHasher.hash(request.password()));
         if (request.status() != null && !request.status().isBlank()) {
             customer.setStatus(request.status());
         }
@@ -26,6 +28,7 @@ public class CustomerMapper {
         customer.setEmail(request.email());
         customer.setPhone(request.phone());
         customer.setAddress(request.address());
+        customer.setPasswordHash(PasswordHasher.hash(request.password()));
         if (request.status() != null && !request.status().isBlank()) {
             customer.setStatus(request.status());
         }

@@ -4,10 +4,13 @@ import com.acme.customer.domain.Customer;
 import com.acme.customer.dto.ContactResponse;
 import com.acme.customer.dto.CustomerRequest;
 import com.acme.customer.dto.CustomerResponse;
+import com.acme.customer.dto.LoginRequest;
 import com.acme.customer.exception.DuplicateResourceException;
+import com.acme.customer.exception.InvalidCredentialsException;
 import com.acme.customer.exception.ResourceNotFoundException;
 import com.acme.customer.mapper.CustomerMapper;
 import com.acme.customer.repository.CustomerRepository;
+import com.acme.customer.util.PasswordHasher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -73,6 +76,15 @@ public class CustomerService {
         }
         mapper.updateEntity(customer, request);
         return mapper.toResponse(repository.save(customer));
+    }
+
+    @Transactional(readOnly = true)
+    public CustomerResponse login(LoginRequest request) {
+        log.info("Login attempt for email={}", request.email());
+        Customer customer = repository.findByEmail(request.email())
+                .filter(c -> PasswordHasher.matches(request.password(), c.getPasswordHash()))
+                .orElseThrow(() -> new InvalidCredentialsException("Invalid email or password"));
+        return mapper.toResponse(customer);
     }
 
     @Transactional
